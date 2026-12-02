@@ -13,12 +13,8 @@ import { provideNavigatedEventStoreConnector } from '@onecx/ngrx-integration-int
 import { createAppEntrypoint, initializeRouter, startsWith } from '@onecx/angular-webcomponents'
 import { AppStateService, ConfigurationService } from '@onecx/angular-integration-interface'
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
-import {
-  createTranslateLoader,
-  providePermissionService,
-  provideThemeConfig,
-  provideTranslationPathFromMeta
-} from '@onecx/angular-utils'
+import { createTranslateLoader, providePermissionService, provideTranslationPathFromMeta } from '@onecx/angular-utils'
+import { provideThemeConfig } from '@onecx/angular-utils/theme/primeng'
 
 import { AppEntrypointComponent } from './app-entrypoint.component'
 import { metaReducers, reducers } from './app.reducers'
