@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common'
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core'
 import { FormArray, ReactiveFormsModule } from '@angular/forms'
 import { LetDirective } from '@ngrx/component'
 import { Store } from '@ngrx/store'
@@ -50,6 +50,9 @@ import { DocumentDetailsAttachmentListComponent } from './components/document-de
   templateUrl: './document-details.component.html'
 })
 export class DocumentDetailsComponent implements OnInit, OnDestroy {
+  private readonly store = inject(Store)
+  private readonly breadcrumbService = inject(BreadcrumbService)
+
   viewModel$: Observable<DocumentDetailsViewModel>
 
   headerActions$!: Observable<Action[]>
@@ -58,10 +61,7 @@ export class DocumentDetailsComponent implements OnInit, OnDestroy {
 
   private readonly sub = new Subscription()
 
-  constructor(
-    private readonly store: Store,
-    private readonly breadcrumbService: BreadcrumbService
-  ) {
+  constructor() {
     this.viewModel$ = this.store.select(selectDocumentDetailsViewModel)
     this.setForm()
     this.makeSubscriptions()

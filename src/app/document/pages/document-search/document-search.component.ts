@@ -1,14 +1,5 @@
 import { AsyncPipe } from '@angular/common'
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  Inject,
-  LOCALE_ID,
-  OnInit,
-  ViewChild,
-  inject
-} from '@angular/core'
+import { ChangeDetectionStrategy, Component, DestroyRef, LOCALE_ID, OnInit, ViewChild, inject } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
@@ -56,6 +47,14 @@ import { DocumentSearchViewModel } from './document-search.viewmodel'
   styleUrls: ['./document-search.component.scss']
 })
 export class DocumentSearchComponent implements OnInit {
+  private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly store = inject(Store)
+  private readonly formBuilder = inject(FormBuilder)
+  readonly locale = inject(LOCALE_ID)
+  private readonly router = inject(Router)
+  private readonly route = inject(ActivatedRoute)
+  private readonly userService = inject(UserService)
+
   private readonly destroyRef = inject(DestroyRef)
 
   @ViewChild(DocumentSearchCriteriaComponent)
@@ -72,15 +71,7 @@ export class DocumentSearchComponent implements OnInit {
   public hasViewPermission = false
   public displayedColumnKeys: string[] = []
 
-  constructor(
-    private readonly breadcrumbService: BreadcrumbService,
-    private readonly store: Store,
-    private readonly formBuilder: FormBuilder,
-    @Inject(LOCALE_ID) public readonly locale: string,
-    private readonly router: Router,
-    private readonly route: ActivatedRoute,
-    private readonly userService: UserService
-  ) {
+  constructor() {
     this.viewModel$ = this.store.select(selectDocumentSearchViewModel)
     this.defaultDataSortDirection = DataSortDirection.NONE
     this.headerActions$ = this.buildHeaderActions()
