@@ -102,7 +102,7 @@ export class DocumentSearchEffects {
             { key: 'DOCUMENT_DETAILS.DELETE.CONFIRM', icon: PrimeIcons.CHECK },
             { key: 'DOCUMENT_DETAILS.DELETE.CANCEL', icon: PrimeIcons.TIMES }
           )
-          .pipe(map((state): [DialogState<unknown>, string] => [state, id]))
+          .pipe(map((state): [DialogState<unknown> | null, string] => [state, id]))
       ),
       switchMap(([dialogResult, id]) => {
         if (!dialogResult || dialogResult.button === 'secondary') {

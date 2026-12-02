@@ -180,7 +180,7 @@ export class DocumentDetailsEffects {
             }
           )
           .pipe(
-            map((state): [DialogState<unknown>, DocumentDetail | undefined] => {
+            map((state): [DialogState<unknown> | null, DocumentDetail | undefined] => {
               return [state, itemToDelete]
             })
           )
