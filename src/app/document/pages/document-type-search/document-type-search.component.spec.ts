@@ -15,7 +15,7 @@ import { CheckboxModule } from 'primeng/checkbox'
 import { DialogModule } from 'primeng/dialog'
 import { DialogService } from 'primeng/dynamicdialog'
 import { InputTextModule } from 'primeng/inputtext'
-import { Textarea } from 'primeng/inputtextarea'
+import { Textarea } from 'primeng/textarea'
 
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {

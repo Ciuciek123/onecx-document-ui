@@ -12,7 +12,7 @@ import { DialogModule } from 'primeng/dialog'
 import { FloatLabelModule } from 'primeng/floatlabel'
 import { InputTextModule } from 'primeng/inputtext'
 import { PrimeIcons } from 'primeng/api'
-import { Textarea } from 'primeng/inputtextarea'
+import { Textarea } from 'primeng/textarea'
 
 import {
   Action,
