@@ -9,7 +9,6 @@ import { ofType } from '@ngrx/effects'
 import { Store, StoreModule } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { firstValueFrom } from 'rxjs'
 
 import { DatePickerModule } from 'primeng/datepicker'
@@ -18,6 +17,7 @@ import { InputTextModule } from 'primeng/inputtext'
 import { MultiSelectModule } from 'primeng/multiselect'
 import { TooltipModule } from 'primeng/tooltip'
 
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
   AngularAcceleratorModule,
@@ -116,10 +116,6 @@ describe('DocumentSearchComponent', () => {
         LetDirective,
         ReactiveFormsModule,
         StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
         NoopAnimationsModule,
         DatePickerModule,
         SelectModule,
@@ -136,6 +132,10 @@ describe('DocumentSearchComponent', () => {
         }),
         providePermissionService(),
         providePortalDialogService(),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         provideUserServiceMock(),
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {

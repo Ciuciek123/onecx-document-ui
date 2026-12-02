@@ -1,8 +1,7 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { TestBed } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { AppComponent } from './app.component'
 import { provideRouter } from '@angular/router'
@@ -10,15 +9,15 @@ import { provideRouter } from '@angular/router'
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        AppComponent,
-        AngularAcceleratorModule,
-        TranslateTestingModule.withTranslations({
+      imports: [AppComponent, AngularAcceleratorModule],
+      providers: [
+        provideHttpClientTesting(),
+        provideRouter([]),
+        ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideHttpClientTesting(), provideRouter([])]
+        })
+      ]
     }).compileComponents()
   })
 

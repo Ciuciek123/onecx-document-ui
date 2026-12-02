@@ -8,10 +8,9 @@ import { LetDirective } from '@ngrx/component'
 import { Store, StoreModule } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
 import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentCreateAttachmentsComponent } from './components/document-create-attachments/document-create-attachments.component'
 import { DocumentCreateCharacteristicsComponent } from './components/document-create-characteristics/document-create-characteristics.component'
@@ -55,10 +54,6 @@ describe('DocumentCreateComponent', () => {
         LetDirective,
         ReactiveFormsModule,
         StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
         NoopAnimationsModule
       ],
       providers: [
@@ -66,6 +61,10 @@ describe('DocumentCreateComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideMockStore({ initialState: { document: { create: initialState } } }),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         { provide: ActivatedRoute, useValue: {} }
       ]
     }).compileComponents()

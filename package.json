@@ -148,7 +148,6 @@
     "jest-sonar-reporter": "^2.0.0",
     "lint-staged": "^16.4.0",
     "modify-source-webpack-plugin": "^4.1.0",
-    "ngx-translate-testing": "^7.0.0",
     "nx": "22.7.12",
     "prettier": "^3.5.3",
     "sonar-scanner": "^3.1.0",

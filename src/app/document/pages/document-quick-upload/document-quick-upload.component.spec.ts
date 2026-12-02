@@ -8,9 +8,9 @@ import { ActivatedRoute } from '@angular/router'
 import { LetDirective } from '@ngrx/component'
 import { Store, StoreModule } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { PrimeIcons } from 'primeng/api'
 import { SelectModule } from 'primeng/select'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { AngularAcceleratorModule, BreadcrumbService, DataSortDirection } from '@onecx/angular-accelerator'
@@ -42,10 +42,6 @@ describe('DocumentQuickUploadComponent', () => {
         ReactiveFormsModule,
         SelectModule,
         StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
         NoopAnimationsModule
       ],
       providers: [
@@ -58,6 +54,10 @@ describe('DocumentQuickUploadComponent', () => {
         }),
         providePermissionService(),
         provideRouter([]),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents()

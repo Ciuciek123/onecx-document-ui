@@ -7,12 +7,11 @@ import { ActivatedRoute } from '@angular/router'
 import { LetDirective } from '@ngrx/component'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { UserService } from '@onecx/angular-integration-interface'
 import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
 import { BreadcrumbService, AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentDetailsActions } from './document-details.actions'
 import { DocumentDetailsComponent } from './document-details.component'
@@ -43,11 +42,7 @@ describe('DocumentDetailsComponent', () => {
         AngularAcceleratorModule,
         LetDirective,
         ReactiveFormsModule,
-        NoopAnimationsModule,
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
+        NoopAnimationsModule
       ],
       providers: [
         BreadcrumbService,
@@ -56,6 +51,10 @@ describe('DocumentDetailsComponent', () => {
         provideHttpClientTesting(),
         provideMockStore({
           initialState: { document: { details: initialState } }
+        }),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
         }),
         provideUserServiceMock(),
         { provide: ActivatedRoute, useValue: mockActivatedRoute },

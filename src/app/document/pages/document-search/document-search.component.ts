@@ -135,7 +135,7 @@ export class DocumentSearchComponent implements OnInit {
   }
 
   search(formValue: FormGroup) {
-    const searchCriteria = buildSearchCriteria(formValue.getRawValue(), this.criteriaComponent.calendars, {
+    const searchCriteria = buildSearchCriteria(formValue.getRawValue(), this.criteriaComponent.calendars.toArray(), {
       removeNullValues: true
     })
     this.store.dispatch(DocumentSearchActions.searchButtonClicked({ searchCriteria }))

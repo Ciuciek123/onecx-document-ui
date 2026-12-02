@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
 import { SelectModule } from 'primeng/select'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { FileUploadComponent } from 'src/app/document/components/file-upload/file-upload.component'
 import { DocumentQuickUploadFormComponent } from './document-quick-upload-form.component'
@@ -13,15 +12,12 @@ describe('DocumentQuickUploadFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentQuickUploadFormComponent,
-        FileUploadComponent,
-        ReactiveFormsModule,
-        SelectModule,
-        TranslateTestingModule.withTranslations({
+      imports: [DocumentQuickUploadFormComponent, FileUploadComponent, ReactiveFormsModule, SelectModule],
+      providers: [
+        ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
+        })
       ]
     }).compileComponents()
 

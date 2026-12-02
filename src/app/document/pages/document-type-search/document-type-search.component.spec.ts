@@ -8,14 +8,13 @@ import { LetDirective } from '@ngrx/component'
 import { Store, StoreModule } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
 import { ButtonModule } from 'primeng/button'
 import { CheckboxModule } from 'primeng/checkbox'
 import { DialogModule } from 'primeng/dialog'
 import { DialogService } from 'primeng/dynamicdialog'
 import { InputTextModule } from 'primeng/inputtext'
 import { Textarea } from 'primeng/textarea'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
@@ -69,10 +68,6 @@ describe('DocumentTypeSearchComponent', () => {
         LetDirective,
         ReactiveFormsModule,
         StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
         NoopAnimationsModule,
         ButtonModule,
         CheckboxModule,
@@ -90,6 +85,10 @@ describe('DocumentTypeSearchComponent', () => {
           initialState: { document: { documentTypes: initialState } }
         }),
         providePortalDialogService(),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         provideUserServiceMock(),
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {
