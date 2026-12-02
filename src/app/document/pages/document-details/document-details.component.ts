@@ -50,16 +50,15 @@ import { DocumentDetailsAttachmentListComponent } from './components/document-de
   templateUrl: './document-details.component.html'
 })
 export class DocumentDetailsComponent implements OnInit, OnDestroy {
-  private readonly store = inject(Store)
   private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly store = inject(Store)
+  private readonly sub = new Subscription()
 
   viewModel$: Observable<DocumentDetailsViewModel>
 
   headerActions$!: Observable<Action[]>
 
   public formGroup!: DocumentDetailsFormGroup
-
-  private readonly sub = new Subscription()
 
   constructor() {
     this.viewModel$ = this.store.select(selectDocumentDetailsViewModel)

@@ -50,15 +50,15 @@ describe('DocumentDetailsComponent', () => {
         }).withDefaultLanguage('en')
       ],
       providers: [
+        BreadcrumbService,
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
         provideMockStore({
           initialState: { document: { details: initialState } }
         }),
-        BreadcrumbService,
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         provideUserServiceMock(),
-        provideAppStateServiceMock(),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {
           provide: HAS_PERMISSION_CHECKER,
           useExisting: UserService

@@ -48,14 +48,14 @@ import { DocumentSearchViewModel } from './document-search.viewmodel'
 })
 export class DocumentSearchComponent implements OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService)
-  private readonly store = inject(Store)
+  private readonly destroyRef = inject(DestroyRef)
   private readonly formBuilder = inject(FormBuilder)
-  readonly locale = inject(LOCALE_ID)
-  private readonly router = inject(Router)
   private readonly route = inject(ActivatedRoute)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
   private readonly userService = inject(UserService)
 
-  private readonly destroyRef = inject(DestroyRef)
+  readonly locale = inject(LOCALE_ID)
 
   @ViewChild(DocumentSearchCriteriaComponent)
   criteriaComponent!: DocumentSearchCriteriaComponent

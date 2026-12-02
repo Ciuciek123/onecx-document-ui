@@ -46,8 +46,8 @@ import {
   styleUrls: ['./document-create.component.scss']
 })
 export class DocumentCreateComponent implements OnInit {
-  private readonly store = inject(Store)
   private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly store = inject(Store)
   private readonly translateService = inject(TranslateService)
 
   readonly steps = DocumentCreateStep

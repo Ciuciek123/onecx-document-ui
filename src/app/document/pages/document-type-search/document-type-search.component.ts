@@ -52,8 +52,8 @@ import { documentTypeSearchColumns } from './document-type-search.columns'
 })
 export class DocumentTypeSearchComponent implements OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService)
-  private readonly store = inject(Store)
   private readonly formBuilder = inject(FormBuilder)
+  private readonly store = inject(Store)
 
   viewModel$: Observable<DocumentTypeSearchViewModel>
   defaultDataSortDirection: DataSortDirection

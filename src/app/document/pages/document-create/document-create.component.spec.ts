@@ -62,10 +62,10 @@ describe('DocumentCreateComponent', () => {
         NoopAnimationsModule
       ],
       providers: [
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
         provideMockStore({ initialState: { document: { create: initialState } } }),
-        provideAppStateServiceMock(),
         { provide: ActivatedRoute, useValue: {} }
       ]
     }).compileComponents()

@@ -40,11 +40,11 @@ import { RetryFileUploadDialogComponent } from './dialog/retry-file-upload-dialo
 export class DocumentDetailsEffects {
   private readonly actions$ = inject(Actions)
   private readonly documentService = inject(DocumentControllerAPIService)
-  private readonly router = inject(Router)
-  private readonly store = inject(Store)
+  private readonly fileHandlerService = inject(ExternalFileHandlerService)
   private readonly messageService = inject(PortalMessageService)
   private readonly portalDialogService = inject(PortalDialogService)
-  private readonly fileHandlerService = inject(ExternalFileHandlerService)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
 
   navigatedToDetailsPage$ = createEffect(() => {
     return this.actions$.pipe(

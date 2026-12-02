@@ -60,16 +60,16 @@ export const routes: Routes = [
     })
   ],
   providers: [
-    providePortalDialogService(),
     provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withInterceptorsFromDi()),
+    providePortalDialogService(),
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
     { provide: APP_CONFIG, useValue: environment },
     {
       provide: Configuration,
       useFactory: apiConfigProvider,
       deps: [ConfigurationService, AppStateService]
-    },
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
-    provideHttpClient(withInterceptorsFromDi())
+    }
   ]
 })
 export class AppModule {}

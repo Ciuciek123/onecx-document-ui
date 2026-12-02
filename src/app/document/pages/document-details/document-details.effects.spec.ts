@@ -75,16 +75,16 @@ describe('DocumentDetailsEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DocumentDetailsEffects,
-        provideRouter([]),
+        provideMockActions(() => actions$),
         provideMockStore({
           initialState: { document: { details: initialState } }
         }),
-        provideMockActions(() => actions$),
-        { provide: Router, useValue: router },
+        provideRouter([]),
         { provide: DocumentControllerAPIService, useValue: documentService },
-        { provide: PortalMessageService, useValue: messageService },
+        { provide: ExternalFileHandlerService, useValue: fileHandlerService },
         { provide: PortalDialogService, useValue: portalDialogService },
-        { provide: ExternalFileHandlerService, useValue: fileHandlerService }
+        { provide: PortalMessageService, useValue: messageService },
+        { provide: Router, useValue: router }
       ]
     }).compileComponents()
 

@@ -24,14 +24,14 @@ import { documentSearchSelectors, selectDocumentSearchViewModel } from './docume
 @Injectable()
 export class DocumentSearchEffects {
   private readonly actions$ = inject(Actions)
-  private readonly route = inject(ActivatedRoute)
   private readonly documentService = inject(DocumentControllerAPIService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
+  private readonly exportDataService = inject(ExportDataService)
+  private readonly messageService = inject(PortalMessageService)
+  private readonly portalDialogService = inject(PortalDialogService)
+  private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router)
   private readonly store = inject(Store)
-  private readonly messageService = inject(PortalMessageService)
-  private readonly exportDataService = inject(ExportDataService)
-  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
-  private readonly portalDialogService = inject(PortalDialogService)
 
   syncParamsToUrl$ = createEffect(
     () => {

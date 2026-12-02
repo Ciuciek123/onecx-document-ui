@@ -26,16 +26,15 @@ import { AttachmentFile } from '../types/document-create.types'
 @Injectable({ providedIn: 'root' })
 export class DocumentCreateOperationsEffects {
   private readonly actions$ = inject(Actions)
-  private readonly store = inject(Store)
-  private readonly documentService = inject(DocumentControllerAPIService)
-  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
-  private readonly supportedMimeTypeService = inject(SupportedMimeTypeControllerAPIService)
-  private readonly uploaderService = inject(ExternalFileHandlerService)
-  private readonly router = inject(Router)
   private readonly activatedRoute = inject(ActivatedRoute)
   private readonly appStateService = inject(AppStateService)
-
+  private readonly documentService = inject(DocumentControllerAPIService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
   private readonly referenceDataPaths = ['quick-upload', 'create-document']
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
+  private readonly supportedMimeTypeService = inject(SupportedMimeTypeControllerAPIService)
+  private readonly uploaderService = inject(ExternalFileHandlerService)
 
   loadReferenceDataOnRouteEnter$ = createEffect(() => {
     return this.actions$.pipe(

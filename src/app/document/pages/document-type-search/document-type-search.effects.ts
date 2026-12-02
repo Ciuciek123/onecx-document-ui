@@ -15,10 +15,10 @@ import { DocumentTypeSearchComponent } from './document-type-search.component'
 @Injectable()
 export class DocumentTypeSearchEffects {
   private readonly actions$ = inject(Actions)
-  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
-  private readonly router = inject(Router)
-  private readonly messageService = inject(PortalMessageService)
   private readonly appStateService = inject(AppStateService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
+  private readonly messageService = inject(PortalMessageService)
+  private readonly router = inject(Router)
 
   loadOnNavigation$ = createEffect(() => {
     return this.actions$.pipe(

@@ -128,16 +128,16 @@ describe('DocumentSearchComponent', () => {
         TooltipModule
       ],
       providers: [
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        providePermissionService(),
         provideMockStore({
           initialState: { document: { search: initialState } }
         }),
+        providePermissionService(),
         providePortalDialogService(),
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         provideUserServiceMock(),
-        provideAppStateServiceMock(),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {
           provide: HAS_PERMISSION_CHECKER,
           useClass: AlwaysGrantPermissionChecker

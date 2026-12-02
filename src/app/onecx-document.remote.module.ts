@@ -70,20 +70,20 @@ export const routes: Routes = [
   ],
   exports: [],
   providers: [
-    {
-      provide: Configuration,
-      useFactory: apiConfigProvider,
-      deps: [ConfigurationService, AppStateService]
-    },
     provideAppInitializer(() => {
       const initializerFn = initializeRouter(inject(Router), inject(AppStateService))
       return initializerFn()
     }),
-    providePermissionService(),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
     provideHttpClient(withInterceptorsFromDi()),
+    provideNavigatedEventStoreConnector(),
+    providePermissionService(),
     provideThemeConfig(),
-    provideNavigatedEventStoreConnector()
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
+    {
+      provide: Configuration,
+      useFactory: apiConfigProvider,
+      deps: [ConfigurationService, AppStateService]
+    }
   ]
 })
 export class OneCXDocumentModule implements DoBootstrap {

@@ -49,16 +49,16 @@ describe('DocumentQuickUploadComponent', () => {
         NoopAnimationsModule
       ],
       providers: [
+        BreadcrumbService,
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideRouter([]),
         provideMockStore({
           initialState: { document: { quickUpload: initialState } }
         }),
-        BreadcrumbService,
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
-        provideAppStateServiceMock(),
-        providePermissionService()
+        providePermissionService(),
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents()
 

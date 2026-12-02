@@ -34,10 +34,10 @@ describe('AppEntrypointComponent', () => {
     TestBed.configureTestingModule({
       imports: [AppEntrypointComponent],
       providers: [
-        provideRouter([]),
         provideAppStateServiceMock(),
-        { provide: TranslateService, useValue: translateService },
-        { provide: PrimeNG, useValue: primeNgConfig }
+        provideRouter([]),
+        { provide: PrimeNG, useValue: primeNgConfig },
+        { provide: TranslateService, useValue: translateService }
       ]
     })
 

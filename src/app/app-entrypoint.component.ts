@@ -10,8 +10,8 @@ import { merge, mergeMap } from 'rxjs'
   templateUrl: './app-entrypoint.component.html'
 })
 export class AppEntrypointComponent implements OnInit {
-  private readonly translateService = inject(TranslateService)
   private readonly config = inject(PrimeNG)
+  private readonly translateService = inject(TranslateService)
 
   ngOnInit(): void {
     merge(

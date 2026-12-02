@@ -81,17 +81,17 @@ describe('DocumentTypeSearchComponent', () => {
         Textarea
       ],
       providers: [
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         DialogService,
+        FormBuilder,
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
         provideMockStore({
           initialState: { document: { documentTypes: initialState } }
         }),
-        FormBuilder,
         providePortalDialogService(),
         provideUserServiceMock(),
-        provideAppStateServiceMock(),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {
           provide: HAS_PERMISSION_CHECKER,
           useExisting: UserService

@@ -54,10 +54,11 @@ enum SortOrder {
   styleUrls: ['./document-quick-upload.component.scss']
 })
 export class DocumentQuickUploadComponent implements OnInit, OnDestroy {
-  private readonly router = inject(Router)
   private readonly activeRoute = inject(ActivatedRoute)
   private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly router = inject(Router)
   private readonly store = inject(Store)
+  private readonly subs = new Subscription()
 
   sortOrder = -1
   rowsPerPage = 10
@@ -73,7 +74,6 @@ export class DocumentQuickUploadComponent implements OnInit, OnDestroy {
   sortField = ''
   layout: 'list' | 'grid' | 'table' = 'grid'
 
-  private readonly subs = new Subscription()
   public attachmentsData: RowListGridData[] = []
   readonly formatBytes = formatBytes
 

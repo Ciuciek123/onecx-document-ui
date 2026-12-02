@@ -29,9 +29,9 @@ import {
 @Injectable()
 export class DocumentCreateEffects {
   private readonly actions$ = inject(Actions)
-  private readonly store = inject(Store)
-  private readonly router = inject(Router)
   private readonly messageService = inject(PortalMessageService)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
 
   navigatedToCreatePage$ = createEffect(() => {
     return this.actions$.pipe(
