@@ -1,11 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { FormBuilder } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
-import { DatePickerModule } from 'primeng/datepicker'
-import { SelectModule } from 'primeng/select'
-import { InputTextModule } from 'primeng/inputtext'
-import { MultiSelectModule } from 'primeng/multiselect'
-import { TooltipModule } from 'primeng/tooltip'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentSearchCriteriaComponent } from './document-search-criteria.component'
@@ -17,16 +12,7 @@ describe('DocumentSearchCriteriaComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentSearchCriteriaComponent,
-        ReactiveFormsModule,
-        NoopAnimationsModule,
-        DatePickerModule,
-        SelectModule,
-        InputTextModule,
-        MultiSelectModule,
-        TooltipModule
-      ],
+      imports: [DocumentSearchCriteriaComponent, NoopAnimationsModule],
       providers: [
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),

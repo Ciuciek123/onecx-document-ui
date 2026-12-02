@@ -1,24 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
-import { provideRouter, Router } from '@angular/router'
-import { ActivatedRoute } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
-import { Store, StoreModule } from '@ngrx/store'
+import { ActivatedRoute, provideRouter, Router } from '@angular/router'
+import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { PrimeIcons } from 'primeng/api'
-import { SelectModule } from 'primeng/select'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
-import { AngularAcceleratorModule, BreadcrumbService, DataSortDirection } from '@onecx/angular-accelerator'
+import { BreadcrumbService, DataSortDirection } from '@onecx/angular-accelerator'
 import { providePermissionService } from '@onecx/angular-utils'
 
 import { DocumentCreateOperationsActions } from '../../operations/document-create-operations.actions'
-import { FileUploadComponent } from '../../components/file-upload/file-upload.component'
-import { DocumentQuickUploadFormComponent } from './document-quick-upload-form/document-quick-upload-form.component'
 import { documentQuickUploadSelectors } from './document-quick-upload.selectors'
 import { DocumentQuickUploadComponent } from './document-quick-upload.component'
 import { initialState } from './document-quick-upload.reducers'
@@ -33,19 +27,8 @@ describe('DocumentQuickUploadComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentQuickUploadComponent,
-        DocumentQuickUploadFormComponent,
-        FileUploadComponent,
-        AngularAcceleratorModule,
-        LetDirective,
-        ReactiveFormsModule,
-        SelectModule,
-        StoreModule.forRoot({}),
-        NoopAnimationsModule
-      ],
+      imports: [DocumentQuickUploadComponent, NoopAnimationsModule],
       providers: [
-        BreadcrumbService,
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -58,7 +41,8 @@ describe('DocumentQuickUploadComponent', () => {
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
-        { provide: ActivatedRoute, useValue: mockActivatedRoute }
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        { provide: BreadcrumbService, useValue: { setItems: jest.fn() } }
       ]
     }).compileComponents()
 

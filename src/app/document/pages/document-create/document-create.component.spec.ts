@@ -1,20 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
-import { Store, StoreModule } from '@ngrx/store'
+import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
 import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { BreadcrumbService } from '@onecx/angular-accelerator'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
-import { DocumentCreateAttachmentsComponent } from './components/document-create-attachments/document-create-attachments.component'
-import { DocumentCreateCharacteristicsComponent } from './components/document-create-characteristics/document-create-characteristics.component'
-import { DocumentCreateDetailsFormComponent } from './components/document-create-details-form/document-create-details-form.component'
 import { DocumentCreateActions } from './document-create.actions'
 import { DocumentCreateComponent } from './document-create.component'
 import { initialState } from './document-create.reducers'
@@ -45,17 +40,7 @@ describe('DocumentCreateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentCreateComponent,
-        DocumentCreateDetailsFormComponent,
-        DocumentCreateAttachmentsComponent,
-        DocumentCreateCharacteristicsComponent,
-        AngularAcceleratorModule,
-        LetDirective,
-        ReactiveFormsModule,
-        StoreModule.forRoot({}),
-        NoopAnimationsModule
-      ],
+      imports: [DocumentCreateComponent, NoopAnimationsModule],
       providers: [
         provideAppStateServiceMock(),
         provideHttpClient(),
@@ -65,7 +50,8 @@ describe('DocumentCreateComponent', () => {
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
-        { provide: ActivatedRoute, useValue: {} }
+        { provide: ActivatedRoute, useValue: {} },
+        { provide: BreadcrumbService, useValue: { setItems: jest.fn() } }
       ]
     }).compileComponents()
 

@@ -1,16 +1,14 @@
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { UserService } from '@onecx/angular-integration-interface'
 import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
-import { BreadcrumbService, AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { BreadcrumbService } from '@onecx/angular-accelerator'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentDetailsActions } from './document-details.actions'
@@ -37,15 +35,8 @@ describe('DocumentDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentDetailsComponent,
-        AngularAcceleratorModule,
-        LetDirective,
-        ReactiveFormsModule,
-        NoopAnimationsModule
-      ],
+      imports: [DocumentDetailsComponent, NoopAnimationsModule],
       providers: [
-        BreadcrumbService,
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -58,6 +49,7 @@ describe('DocumentDetailsComponent', () => {
         }),
         provideUserServiceMock(),
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        { provide: BreadcrumbService, useValue: { setItems: jest.fn() } },
         {
           provide: HAS_PERMISSION_CHECKER,
           useExisting: UserService
