@@ -61,5 +61,6 @@
       "unitTestRunner": "jest"
     }
   },
-  "defaultProject": "onecx-document-ui"
+  "defaultProject": "onecx-document-ui",
+  "analytics": false
 }
