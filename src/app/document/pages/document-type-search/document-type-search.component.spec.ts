@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormBuilder } from '@angular/forms'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
@@ -56,13 +56,14 @@ describe('DocumentTypeSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DocumentTypeSearchComponent, NoopAnimationsModule],
+      imports: [DocumentTypeSearchComponent],
       providers: [
         DialogService,
         FormBuilder,
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { documentTypes: initialState } }
         }),

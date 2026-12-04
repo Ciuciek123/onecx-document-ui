@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute, Router } from '@angular/router'
 import { ofType } from '@ngrx/effects'
 import { Store } from '@ngrx/store'
@@ -99,11 +99,12 @@ describe('DocumentSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DocumentSearchComponent, NoopAnimationsModule],
+      imports: [DocumentSearchComponent],
       providers: [
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { search: initialState } }
         }),
